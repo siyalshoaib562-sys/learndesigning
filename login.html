@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin gateway for LearnDesigning.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2454d6">
+  <title>LearnDesigning | Restricted Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2454d6;
+      --primary-hover: #1b42b3;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --error: #ef4444;
+      --error-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* Card styling */
+    .login-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.05);
+    }
+
+    /* Brand Logo alignment with index.html */
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .logo__mark {
+      background: var(--primary);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 1.1rem;
+    }
+
+    .logo strong span {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.925rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Form control styling */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 2.75rem 0.75rem 1rem;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(36, 84, 214, 0.15);
+    }
+
+    /* Toggle visibility button */
+    .toggle-visibility {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 4px;
+      border-radius: 4px;
+    }
+
+    .toggle-visibility:hover {
+      color: var(--text);
+    }
+
+    /* Button Styling */
+    .btn {
+      width: 100%;
+      padding: 0.875rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Error Message Alert container */
+    .error-box {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--error-bg);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      color: var(--error);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: 1.25rem;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-home:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+      <a class="logo" href="index.html" aria-label="LearnDesigning home">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <strong>Learn<span>Designing</span></strong>
+      </a>
+      <p class="subtitle">Admin Authentication Workspace</p>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPassword">Secret Key / Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="adminPassword" placeholder="••••••••" required autocomplete="current-password">
+            <button class="toggle-visibility" type="button" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn">Verify Identity</button>
+      </form>
+
+      <div id="errorMessage" class="error-box" role="alert">
+        <span>❌ Invalid Password. Access Denied.</span>
+      </div>
+    </div>
+    
+    <a href="index.html" class="back-home">&larr; Back to LearnDesigning</a>
+  </div>
+
+  <script>
+    // Password visibility toggle helper
+    const passwordInput = document.getElementById('adminPassword');
+    const toggleButton = document.getElementById('togglePassword');
+
+    toggleButton.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      toggleButton.textContent = isPassword ? 'Hide' : 'Show';
+      toggleButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const inputVal = passwordInput.value;
+      const masterPassword = "PixelAdmin2026"; // Match existing config[cite: 2, 10]
+
+      if (inputVal === masterPassword) {
+        sessionStorage.setItem('isAdminLoggedIn', 'true'); // Save session state[cite: 2, 6, 10]
+        window.location.href = 'admin.html'; // Redirect safely[cite: 2, 6, 10]
+      } else {
+        const errorBox = document.getElementById('errorMessage');
+        errorBox.style.display = 'flex';
+        // Add a gentle shake animation to input to signal error
+        passwordInput.style.borderColor = 'var(--error)';
+        passwordInput.focus();
+      }
+    });
+
+    // Clear error border on type
+    passwordInput.addEventListener('input', () => {
+      passwordInput.style.borderColor = 'var(--border)';
+    });
+  </script>
+</body>
+</html>

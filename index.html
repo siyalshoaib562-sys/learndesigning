@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnDesigning offers beginner-friendly design tutorials about pixels, resolution, DPI, PPI, and creative tools.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#2454d6">
+  <link rel="canonical" href="https://learndesigning.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LearnDesigning | Design Tutorials for Beginners">
+  <meta property="og:description" content="Master core design concepts one practical tutorial at a time.">
+  <meta property="og:url" content="https://learnDesigning.netlify.app/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LearnDesigning | Design Tutorials for Beginners">
+  <meta name="twitter:description" content="Master core design concepts one practical tutorial at a time.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80">
+  <title>LearnDesigning | Design Tutorials for Beginners</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4089853165823541" crossorigin="anonymous"></script>
+  <script id="structuredData" type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LearnDesigning","url":"https://learndesigning.netlify.app/"}</script>
+  <script src="assets/js/articles.js" defer></script>
+  <script src="assets/js/search.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+
+  <!-- Site navigation -->
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Primary navigation">
+      <a class="logo" href="index.html" aria-label="LearnDesigning home">
+        <span class="logo__mark" aria-hidden="true">L</span>
+        <strong>Learn<span>Designing</span></strong>
+      </a>
+      <ul class="nav-menu" data-nav-menu data-open="false">
+        <li><a data-nav-link href="index.html">Home</a></li>
+        <li><a data-nav-link href="index.html#articles">Articles</a></li>
+        <li><a data-nav-link href="about.html">About</a></li>
+        <li><a data-nav-link href="contact.html">Contact</a></li>
+        <li><a data-nav-link href="privacy.html">Privacy</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero and primary search -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="eyebrow">Design fundamentals</p>
+        <h1 id="hero-title">LearnDesigning</h1>
+        <p>Clear tutorials for understanding pixels, resolution, DPI, PPI, and the practical language of modern digital design.</p>
+        <div class="hero__actions">
+          <a class="button" href="#articles">Browse tutorials</a>
+          <a class="button button--secondary" href="about.html">About LearnDesigning</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-panel container" aria-label="Search tutorials">
+      <div class="search-panel__inner">
+        <div class="search-box">
+          <label class="screen-reader-text" for="searchInput">Search tutorials</label>
+          <input id="searchInput" type="search" data-search-input placeholder="Search by topic, tool, or concept" autocomplete="off">
+          <button class="button button--secondary" type="button" data-reset-search>Reset</button>
+        </div>
+        <ul class="filter-list" data-category-filters aria-label="Filter tutorials by category"></ul>
+      </div>
+    </section>
+
+    <!-- Featured article cards are rendered from assets/js/articles.js -->
+    <section class="section container" aria-labelledby="featured-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Start here</p>
+          <h2 id="featured-title">Featured tutorials</h2>
+        </div>
+      </div>
+      <div class="featured-grid" data-featured-articles></div>
+    </section>
+
+    <!-- Searchable article index -->
+    <section id="articles" class="section split-band" aria-labelledby="articles-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Latest lessons</p>
+            <h2 id="articles-title">All tutorials</h2>
+          </div>
+          <p class="muted" data-results-count aria-live="polite">Loading tutorials...</p>
+        </div>
+        <div class="article-grid" data-article-grid></div>
+        <div class="empty-state" data-empty-state hidden>
+          <h3>No matching tutorials</h3>
+          <p>Try a different keyword or category.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational positioning -->
+    <section class="section container" aria-labelledby="learning-title">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">How LearnDesigning helps</p>
+          <h2 id="learning-title">Small concepts, real design confidence</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="info-tile reveal">
+          <h3>Beginner-first</h3>
+          <p>Every lesson explains design language in plain terms before moving into practical examples.</p>
+        </article>
+        <article class="info-tile reveal">
+          <h3>Tool-aware</h3>
+          <p>Categories keep tutorials connected to tools like Photoshop, Illustrator, Figma, and Blender.</p>
+        </article>
+        <article class="info-tile reveal">
+          <h3>Built to grow</h3>
+          <p>The site can load live posts from Supabase and still works from the exported static article file.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h2>LearnDesigning</h2>
+        <p>Practical design education for beginners learning how digital images, screens, and creative tools work.</p>
+      </section>
+      <section>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#articles">Articles</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Topics</h3>
+        <ul>
+          <li><a href="index.html#articles">Pixels</a></li>
+          <li><a href="index.html#articles">Resolution</a></li>
+          <li><a href="index.html#articles">DPI and PPI</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span data-current-year>2026</span> LearnDesigning. All rights reserved.</span>
+      <a href="mailto:siyalshoaib562@gmail.com">siyalshoaib562@gmail.com</a>
+    </div>
+  </footer>
+
+  <button class="button scroll-top" type="button" data-scroll-top aria-label="Scroll to top">Top</button>
+</body>
+</html>

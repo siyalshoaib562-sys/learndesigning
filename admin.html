@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnDesigning | Admin Creator Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    // Immediate security gate check before page rendering
+    if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+        alert('Unauthorized Access!');
+        window.location.href = 'login.html';
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary: #2454d6;
+      --primary-hover: #1b42b3;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--danger) !important;
+    }
+
+    .logout-btn:hover {
+      color: var(--danger-hover) !important;
+    }
+
+    /* Container layout */
+    .dashboard-container {
+      max-width: 1000px;
+      margin: 2rem auto 5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    /* Cards */
+    .admin-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    }
+
+    .admin-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    /* Analytics Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-card {
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .metric-card.visits {
+      background: var(--success-light);
+      border-color: var(--success-border);
+    }
+
+    .metric-card.status {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .metric-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .visits .metric-title { color: var(--success); }
+    .status .metric-title { color: var(--primary); }
+
+    .metric-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-top: 0.5rem;
+      color: var(--text);
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(36, 84, 214, 0.15);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #64748b;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    .btn-edit {
+      background: #0ea5e9;
+      color: #fff;
+    }
+
+    .btn-edit:hover {
+      background: #0284c7;
+    }
+
+    /* Article Management List */
+    .article-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .article-item:last-child {
+      border-bottom: none;
+    }
+
+    .article-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .article-title {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .article-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: var(--primary);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      align-self: flex-start;
+      text-transform: uppercase;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Success Toast */
+    .toast {
+      display: none;
+      background: #d1fae5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .article-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .action-group {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Learn<span>Designing</span> Creator Studio</div>
+    <ul class="nav-links">
+      <li><a href="index.html" target="_blank">View Live Site &nearr;</a></li>
+      <li><button class="logout-btn btn" onclick="logout()">Logout</button></li>
+    </ul>
+  </nav>
+
+  <main class="dashboard-container">
+    
+    <!-- Analytics Card -->
+    <section class="admin-card">
+      <h2>Live Website Analytics</h2>
+      <div class="analytics-grid">
+        <div class="metric-card visits">
+          <span class="metric-title">Total Page Hits</span>
+          <h1 id="totalVisitsCount" class="metric-value">Loading...</h1>
+        </div>
+        <div class="metric-card status">
+          <span class="metric-title">System Status</span>
+          <h1 class="metric-value" style="font-size: 1.75rem; margin-top: 0.9rem;">100% Operational</h1>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Editor Card -->
+    <section class="admin-card">
+      <h2 id="formTitle">Publish a New Tutorial</h2>
+      <form id="articleForm">
+        <input type="hidden" id="editId" value="-1">
+
+        <div class="form-group">
+          <label for="articleTitle">Article Title</label>
+          <input type="text" id="articleTitle" placeholder="e.g., Understanding DPI vs PPI" required>
+        </div>
+
+        <div class="form-group">
+          <label for="designTool">Target Design Tool</label>
+          <select id="designTool" required>
+            <option value="Figma">Figma</option>
+            <option value="Photoshop">Adobe Photoshop</option>
+            <option value="Illustrator">Adobe Illustrator</option>
+            <option value="Blender">Blender</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="imageUrl">Cover Image URL</label>
+          <input type="url" id="imageUrl" placeholder="e.g., https://images.unsplash.com/photo-..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="articleContent">Article Content (Markdown or Plain Text supported)</label>
+          <textarea id="articleContent" rows="10" placeholder="Write your tutorial here..." required></textarea>
+        </div>
+
+        <div style="display: flex; gap: 1rem; flex-direction: column;">
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Publish to LearnDesigning</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary" style="width: 100%; display: none;" onclick="resetForm()">Cancel Editing</button>
+        </div>
+      </form>
+      <div id="successMessage" class="toast">🎉 Changes synced globally with Cloud Database!</div>
+    </section>
+
+    <!-- Post Management Card -->
+    <section class="admin-card">
+      <h2>Manage Published Articles</h2>
+      <div id="adminArticlesList"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // CONFIGURATION: Connected directly to your personal Supabase project
+    const SUPABASE_URL = "https://ckqomrcqxqchbgnuxwzf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_QUikNzmRUZ9LqsqTNyQORg_3NnypOIi";
+
+    let loadedArticles = [];
+
+    async function loadAdminArticles() {
+      const listContainer = document.getElementById('adminArticlesList');
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/articles?order=created_at.desc`, {
+          headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+        });
+        loadedArticles = await response.json();
+        
+        if (loadedArticles.length === 0) {
+          listContainer.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 2rem 0;">No published posts found.</p>`;
+          return;
+        }
+
+        listContainer.innerHTML = loadedArticles.map(article => `
+          <div class="article-item">
+            <div class="article-info">
+              <strong class="article-title">${article.title}</strong>
+              <span class="article-badge">${article.tool}</span>
+            </div>
+            <div class="action-group">
+              <button onclick="editArticle(${article.id})" class="btn btn-edit">Edit</button>
+              <button onclick="deleteArticle(${article.id})" class="btn btn-danger">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      } catch(err) { 
+        console.error(err); 
+        listContainer.innerHTML = `<p style="color: var(--danger); text-align: center;">Error loading cloud articles.</p>`;
+      }
+    }
+
+    document.getElementById('articleForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('articleTitle').value;
+      const tool = document.getElementById('designTool').value;
+      const image = document.getElementById('imageUrl').value;
+      const content = document.getElementById('articleContent').value;
+
+      const articleData = { title, tool, image, content };
+      
+      let url = `${SUPABASE_URL}/rest/v1/articles`;
+      let method = "POST";
+      let headers = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      };
+
+      if (id !== "-1") {
+        url = `${SUPABASE_URL}/rest/v1/articles?id=eq.${id}`;
+        method = "PATCH";
+      }
+
+      try {
+        await fetch(url, { method, headers, body: JSON.stringify(articleData) });
+        resetForm();
+        const toast = document.getElementById('successMessage');
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 3000);
+        loadAdminArticles();
+      } catch (err) {
+        alert("Failed to save changes. Please check your network connection.");
+        console.error(err);
+      }
+    });
+
+    function editArticle(id) {
+      const article = loadedArticles.find(a => a.id === id);
+      if (!article) return;
+      
+      document.getElementById('articleTitle').value = article.title;
+      document.getElementById('designTool').value = article.tool;
+      document.getElementById('imageUrl').value = article.image;
+      document.getElementById('articleContent').value = article.content;
+      document.getElementById('editId').value = id;
+
+      document.getElementById('formTitle').textContent = "✏️ Editing Cloud Workspace";
+      document.getElementById('submitBtn').textContent = "Save Changes Globally";
+      document.getElementById('cancelEditBtn').style.display = "block";
+      
+      // Smooth scroll back to form editor
+      window.scrollTo({ top: document.getElementById('formTitle').offsetTop - 100, behavior: 'smooth' });
+    }
+
+    async function deleteArticle(id) {
+      if (confirm("Are you sure you want to delete this article completely from the cloud?")) {
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${id}`, {
+            method: "DELETE",
+            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+          });
+          loadAdminArticles();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('articleForm').reset();
+      document.getElementById('editId').value = "-1";
+      document.getElementById('formTitle').textContent = "Publish a New Tutorial";
+      document.getElementById('submitBtn').textContent = "Publish to LearnDesigning";
+      document.getElementById('cancelEditBtn').style.display = "none";
+    }
+
+    function logout() { 
+      sessionStorage.removeItem('isAdminLoggedIn'); 
+      window.location.href = 'login.html'; 
+    }
+
+    function fetchTrafficStats() {
+      fetch('https://api.counterapi.dev/v1/learnDesigning/visits')
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById('totalVisitsCount').textContent = d.count || 0;
+        })
+        .catch(() => {
+          document.getElementById('totalVisitsCount').textContent = "Unavailable";
+        });
+    }
+
+    window.onload = function() { 
+      loadAdminArticles(); 
+      fetchTrafficStats(); 
+    };
+  </script>
+</body>
+</html>
